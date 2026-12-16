@@ -3,36 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nural_Islam | Community, Faith & Service</title>
+    <title>Nur al-Islam | Light of Islam</title>
+    <meta name="description" content="Nur al-Islam (Light of Islam) - Community, Faith, and Service. Guiding the next generation.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <!-- FLOATING ISLAMIC BACKGROUND -->
+    <div class="islamic-pattern"></div>
+
     <nav class="navbar">
-        <div class="logo">Nural-Islam<span>.org</span></div>
-        <div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-                <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
+        <div class="logo">
+            <img src="logo.png" alt="Nur al-Islam Logo"> Nur al-Islam
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
             <li><a href="vision.html">Our Vision</a></li>
             <li><a href="videos.html">Video Collection</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="admin.html" class="btn-primary">Admin</a></li>
+            <li><a href="contact.html" class="btn-primary">Contact Us</a></li>
         </ul>
     </nav>
 
     <header class="hero">
-            <header class="hero">
+        <img src="logo.png" alt="Nur al-Islam Logo" class="hero-logo">
         <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <h1>Welcome to <span>Al-Jama</span></h1>
-        ...
-        <h1>Welcome to <span>Nural-Islam</span></h1>
-        <p>Unity, Faith, and Community Service. Together we are building a stronger future for our community through education, compassion, and shared purpose.</p>
+        <h1>NUR AL-ISLAM <br><span style="font-family: 'Amiri', serif; font-size: 0.8em;">نور الإسلام</span></h1>
+        <p>Light of Islam — Guiding our community and the next generation with faith, knowledge, and unity. 🌙✨</p>
         <div class="hero-buttons">
             <a href="vision.html" class="btn-primary">Our Vision</a>
-            <a href="portfolio.html" class="btn-outline">See Our Work</a>
+            <a href="videos.html" class="btn-outline">Watch Videos 🎥</a>
         </div>
     </header>
+
+    <!-- DAILY AYAH / HADITH -->
+    <section style="padding: 0 20px;">
+        <div class="ayah-banner" id="daily-ayah"></div>
+    </section>
 
     <!-- RAMADAN COUNTDOWN -->
     <section class="ramadan-section" id="ramadan-countdown">
@@ -54,7 +65,7 @@
         </div>
     </section>
 
-    <footer><p>© 2026 Nural-Islam Community. All rights reserved.</p></footer>
+    <footer><p>© 2026 Nur al-Islam (Light of Islam). All rights reserved.</p></footer>
     <script src="script.js"></script>
 </body>
 </html>
