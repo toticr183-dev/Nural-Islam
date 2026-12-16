@@ -735,3 +735,52 @@ footer {
         font-size: 0.85rem;
     }
 }
+/* =========================================
+   QR CODE SECTION
+   ========================================= */
+.qr-section {
+    text-align: center;
+    padding: 60px 20px;
+    margin: 40px auto;
+    max-width: 600px;
+}
+
+.qr-section h2 {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.qr-section p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.qr-box {
+    background: var(--dark-card);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 25px;
+    display: inline-block;
+    box-shadow: 0 0 40px rgba(245, 197, 66, 0.3);
+    animation: goldenPulse 4s ease-in-out infinite;
+}
+
+.qr-img {
+    width: 220px;
+    height: 220px;
+    display: block;
+    border-radius: 12px;
+    background: #fff; /* White background helps scanning */
+    padding: 10px;
+}
+
+@media (max-width: 768px) {
+    .qr-section h2 {
+        font-size: 1.5rem;
+    }
+    .qr-img {
+        width: 180px;
+        height: 180px;
+    }
+}
