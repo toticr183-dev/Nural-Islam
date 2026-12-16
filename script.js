@@ -1,143 +1,135 @@
+// ⚠️ REPLACE THIS WITH YOUR GOOGLE WEB APP URL
+const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_URL_HERE";
+
 document.addEventListener("DOMContentLoaded", () => {
-    
-    // ==========================================
-    // 1. RAMADAN COUNTDOWN (Runs on Home Page)
-    // ==========================================
-    const countdownElement = document.getElementById('countdown');
-    if (countdownElement) {
-        const countdownDate = new Date("March 1, 2025 00:00:00").getTime();
-        const timer = setInterval(() => {
-            const now = new Date().getTime();
-            const distance = countdownDate - now;
-            if (distance < 0) {
-                clearInterval(timer);
-                countdownElement.innerHTML = "<h3>Ramadan Mubarak! 🌙</h3>";
-                return;
-            }
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }, 1000);
+    // 1. Mobile Menu Toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('is-active');
+        });
     }
 
-    // ==========================================
-    // 2. LIVE UPDATES FETCHER (Runs on Home Page)
-    // ==========================================
-    const updatesContainer = document.getElementById('updates-container');
-    if (updatesContainer) {
-        // MOCK DATA - We will connect Google Sheets here later!
-        const mockData = [
-            {
-                date: "May 15, 2024",
-                title: "Ramadan Preparation Meeting",
-                content: "All students are invited to the Jamaa office this Friday after Asr prayer.",
-                image: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=600&q=80",
-                badge: "Important"
-            },
-            {
-                date: "May 10, 2024",
-                title: "New Qur'an Class Started",
-                content: "We are excited to announce a new Tajweed class for beginners. Classes every Saturday.",
-                image: "https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=600&q=80",
-                badge: "Education"
-            }
+    // 2. Typing Effect for Home Page
+    const textElement = document.getElementById("typing-text");
+    if (textElement) {
+        const phrases = [
+            "Building Ethiopia's Digital Future.",
+            "Dynamic Google Sheets Integration.",
+            "Mobile-First Web Design.",
+            "Clinics, Schools & Businesses."
         ];
+        let phraseIndex = 0, charIndex = 0, isDeleting = false;
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            textElement.textContent = isDeleting 
+                ? currentPhrase.substring(0, charIndex - 1) 
+                : currentPhrase.substring(0, charIndex + 1);
+            charIndex += isDeleting ? -1 : 1;
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentPhrase.length) { typeSpeed = 2000; isDeleting = true; }
+            else if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; typeSpeed = 500; }
+            setTimeout(typeEffect, typeSpeed);
+        }
+        setTimeout(typeEffect, 1000);
+    }
 
-        updatesContainer.innerHTML = ''; 
-        mockData.forEach(update => {
-            updatesContainer.innerHTML += `
-                <div class="update-card">
-                    <div class="update-img-wrapper">
-                        <img src="${update.image}" alt="${update.title}" class="update-img">
-                        <span class="update-badge">${update.badge || 'News'}</span>
+    // 3. FETCH ANNOUNCEMENTS FROM GOOGLE SHEET
+    const announcementsGrid = document.getElementById("announcements-grid");
+    if (announcementsGrid) {
+        fetch(SCRIPT_URL)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length === 0) {
+                    announcementsGrid.innerHTML = "<p style='color: var(--text-light);'>No announcements yet.</p>";
+                    return;
+                }
+                announcementsGrid.innerHTML = data.map(item => `
+                    <div class="announcement-card">
+                        ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" class="announcement-img" onerror="this.style.display='none'">` : ''}
+                        <div class="announcement-body">
+                            <span class="announcement-date">${new Date(item.date).toLocaleDateString()}</span>
+                            <h3>${item.title}</h3>
+                            <p>${item.content}</p>
+                        </div>
                     </div>
-                    <div class="update-content">
-                        <h3>${update.title}</h3>
-                        <p>${update.content}</p>
-                        <div class="update-date">📅 ${update.date}</div>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    // ==========================================
-    // 3. VIDEO MODAL LOGIC (Runs on Media Page)
-    // ==========================================
-    const videoCards = document.querySelectorAll('.video-card');
-    const videoModal = document.getElementById('videoModal');
-    const videoFrame = document.getElementById('videoFrame');
-    const closeModal = document.getElementById('closeModal');
-
-    if (videoModal) {
-        videoCards.forEach(card => {
-            card.addEventListener('click', () => {
-                videoFrame.src = card.getAttribute('data-video') + "?autoplay=1";
-                videoModal.classList.add('active');
+                `).join('');
+            })
+            .catch(err => {
+                console.error("Error fetching announcements:", err);
+                announcementsGrid.innerHTML = "<p style='color: red;'>Could not load announcements right now.</p>";
             });
-        });
-        closeModal.addEventListener('click', () => {
-            videoModal.classList.remove('active');
-            videoFrame.src = ""; 
-        });
-        videoModal.addEventListener('click', (e) => {
-            if (e.target === videoModal) {
-                videoModal.classList.remove('active');
-                videoFrame.src = "";
-            }
-        });
     }
 
-    // ==========================================
-    // 4. LEGACY FILTER LOGIC (Runs on Legacy Page)
-    // ==========================================
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const legacyItems = document.querySelectorAll('.legacy-item');
-
-    if (filterBtns.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filterValue = btn.getAttribute('data-filter');
-
-                legacyItems.forEach(item => {
-                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                        item.classList.remove('hide');
-                        item.style.animation = 'none';
-                        item.offsetHeight; 
-                        item.style.animation = 'fadeInUp 0.5s ease forwards';
-                    } else {
-                        item.classList.add('hide');
-                    }
-                });
-            });
-        });
-    }
-
-    // ==========================================
-    // 5. ADMIN LOGIN (Runs on Admin Page)
-    // ==========================================
-    const adminLoginForm = document.getElementById('adminLoginForm');
-    if (adminLoginForm) {
-        adminLoginForm.addEventListener('submit', (e) => {
+    // 4. ADMIN PAGE SUBMIT HANDLER
+    const adminForm = document.getElementById("admin-form");
+    if (adminForm) {
+        adminForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            const user = document.getElementById('adminUser').value;
-            const pass = document.getElementById('adminPass').value;
-            
-            // Simple frontend check (In real life, you need a backend for security)
-            if (user === "admin" && pass === "nural2024") {
-                document.querySelector('.admin-login').style.display = 'none';
-                document.querySelector('.admin-dashboard').style.display = 'block';
-            } else {
-                alert("Access Denied. Incorrect Credentials.");
-            }
+            const date = new Date().toISOString();
+            const title = document.getElementById("admin-title").value;
+            const content = document.getElementById("admin-content").value;
+            const imageUrl = document.getElementById("admin-image").value;
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({ date, title, content, imageUrl }),
+                headers: { "Content-Type": "text/plain;charset=utf-8" }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert("✅ Announcement published successfully!");
+                    adminForm.reset();
+                } else {
+                    alert("❌ Something went wrong.");
+                }
+            })
+            .catch(err => {
+                console.error("Error submitting:", err);
+                alert("❌ Network error. Check your script URL.");
+            });
         });
     }
 });
+// =========================================
+// RAMADAN 2027 COUNTDOWN TIMER
+// =========================================
+const ramadanDate = new Date("February 8, 2027 00:00:00").getTime();
+
+function updateRamadanCountdown() {
+    const now = new Date().getTime();
+    const distance = ramadanDate - now;
+
+    if (distance < 0) {
+        // If Ramadan has started or passed
+        const countdownEl = document.getElementById("ramadan-countdown");
+        if (countdownEl) {
+            countdownEl.innerHTML = "<h2 style='color: var(--secondary);'>🌙 Ramadan Mubarak! 🌙</h2>";
+        }
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const daysEl = document.getElementById("cd-days");
+    const hoursEl = document.getElementById("cd-hours");
+    const minsEl = document.getElementById("cd-mins");
+    const secsEl = document.getElementById("cd-secs");
+
+    if (daysEl) daysEl.textContent = days;
+    if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+    if (minsEl) minsEl.textContent = minutes.toString().padStart(2, '0');
+    if (secsEl) secsEl.textContent = seconds.toString().padStart(2, '0');
+}
+
+// Only run if countdown exists on the page
+if (document.getElementById("ramadan-countdown")) {
+    setInterval(updateRamadanCountdown, 1000);
+    updateRamadanCountdown();
+}
