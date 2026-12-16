@@ -125,3 +125,45 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+// =========================================
+// DAILY AYAH / HADITH ROTATOR
+// =========================================
+const ayahs = [
+    {
+        arabic: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+        translation: "Indeed, with hardship comes ease.",
+        source: "Quran 94:6"
+    },
+    {
+        arabic: "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",
+        translation: "And cooperate in righteousness and piety.",
+        source: "Quran 5:2"
+    },
+    {
+        arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+        translation: "The best of you are those who learn the Quran and teach it.",
+        source: "Sahih al-Bukhari"
+    },
+    {
+        arabic: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+        translation: "Indeed, Allah is with the patient.",
+        source: "Quran 2:153"
+    },
+    {
+        arabic: "الدِّينُ النَّصِيحَةُ",
+        translation: "Religion is sincerity and sincere advice.",
+        source: "Sahih Muslim"
+    }
+];
+
+const ayahBox = document.getElementById("daily-ayah");
+if (ayahBox) {
+    // Pick an ayah based on the day of the year so it changes daily
+    const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    const todayAyah = ayahs[dayOfYear % ayahs.length];
+    ayahBox.innerHTML = `
+        <div class="arabic">${todayAyah.arabic}</div>
+        <div class="translation">"${todayAyah.translation}"</div>
+        <div class="source">— ${todayAyah.source}</div>
+    `;
+}
