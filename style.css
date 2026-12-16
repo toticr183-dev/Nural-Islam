@@ -1,4 +1,89 @@
 /* =========================================
+   NUR AL-ISLAM - NEXT GEN GOLDEN THEME
+   ========================================= */
+:root {
+    --gold: #f5c542;
+    --gold-bright: #ffe58f;
+    --gold-dark: #b8860b;
+    --primary: #0b6e4f;
+    --dark: #050505;
+    --dark-card: #111111;
+    --text-main: #ffffff;
+    --text-light: #b8b8b8;
+    --border: rgba(245, 197, 66, 0.25);
+    --font-main: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(11, 110, 79, 0.1), transparent 30%);
+    background-attachment: fixed;
+}
+
+/* Glowing Navbar with Logo */
+.navbar {
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+}
+.logo img {
+    height: 48px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(245, 197, 66, 0.4);
+}
+
+/* Hero with Logo & Golden Glow */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+.hero-logo {
+    width: 160px;
+    margin: 0 auto 25px auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(245, 197, 66, 0.5), 0 0 80px rgba(245, 197, 66, 0.2);
+    animation: goldenPulse 4s ease-in-out infinite;
+}
+
+@keyframes goldenPulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(245, 197, 66, 0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 60px rgba(245, 197, 66, 0.7); transform: scale(1.02); }
+}
+
+.bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold-bright);
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(245, 197, 66, 0.6);
+    direction: rtl;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    background: linear-gradient(90deg, #fff, var(--gold-bright), var(--gold), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+}
+
+/* =========================================
    JAMA WEBSITE - GLOBAL STYLES
    ========================================= */
 :root {
