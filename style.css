@@ -237,3 +237,77 @@ footer { text-align: center; padding: 40px; border-top: 1px solid var(--border);
     .card-body { padding: 25px; }
     .contact-box { padding: 30px; }
 }
+/* =========================================
+   RAMADAN COUNTDOWN STYLING
+   ========================================= */
+.ramadan-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, rgba(0, 102, 204, 0.05), transparent);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.ramadan-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.ramadan-section p {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+.countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.countdown-box {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 20px;
+    min-width: 120px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.countdown-box:hover {
+    border-color: var(--secondary);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 210, 255, 0.15);
+}
+
+.countdown-box span {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.countdown-box p {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .countdown-grid {
+        gap: 15px;
+    }
+    .countdown-box {
+        min-width: 80px;
+        padding: 20px 10px;
+    }
+    .countdown-box span {
+        font-size: 2.5rem;
+    }
+}
