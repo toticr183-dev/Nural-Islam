@@ -435,3 +435,92 @@ footer {
     font-weight: 600;
     letter-spacing: 1px;
 }
+/* =========================================
+   BOTTOM CONTACT SECTION (ALL PAGES)
+   ========================================= */
+.footer-contact {
+    text-align: center;
+    padding: 70px 20px 50px 20px;
+    margin-top: 60px;
+    background: linear-gradient(180deg, transparent, rgba(245, 197, 66, 0.05));
+    border-top: 1px solid var(--border);
+}
+
+.footer-contact h2 {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.contact-sub {
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-size: 1rem;
+}
+
+.contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-mini-card {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 25px;
+    width: 280px;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-mini-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(245, 197, 66, 0.2);
+}
+
+.gear-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.5));
+    transition: transform 0.5s ease;
+}
+
+.contact-mini-card:hover .gear-icon {
+    transform: rotate(90deg) scale(1.1);
+}
+
+.contact-mini-card h3 {
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+}
+
+.contact-mini-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.contact-mini-card small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .contact-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .contact-mini-card {
+        width: 90%;
+    }
+}
