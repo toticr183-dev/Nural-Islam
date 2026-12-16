@@ -565,3 +565,173 @@ footer {
     font-size: 0.95rem;
     text-align: center;
 }
+/* =========================================
+   MOBILE SCREEN FIX (Phones & Small Screens)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* 1. Prevent horizontal scrolling */
+    body, html {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* 2. Navbar smaller */
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+    .logo {
+        font-size: 18px;
+        gap: 8px;
+    }
+    .logo img {
+        height: 35px;
+    }
+
+    /* 3. Hero text smaller */
+    .hero {
+        padding: 50px 15px 40px;
+    }
+    .hero-logo {
+        width: 110px;
+    }
+    .bismillah {
+        font-size: 1.4rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 0.95rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    .hero-buttons a {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* 4. Ayah Banner smaller */
+    .ayah-banner {
+        margin: 0 15px 30px 15px;
+        padding: 18px 20px;
+    }
+    .ayah-banner .arabic {
+        font-size: 1.2rem;
+    }
+    .ayah-banner .translation {
+        font-size: 0.9rem;
+    }
+
+    /* 5. Ramadan Countdown smaller */
+    .ramadan-section {
+        padding: 50px 15px;
+    }
+    .ramadan-section h2 {
+        font-size: 1.6rem;
+    }
+    .countdown-grid {
+        gap: 10px;
+    }
+    .countdown-box {
+        min-width: 70px;
+        padding: 15px 8px;
+        border-radius: 12px;
+    }
+    .countdown-box span {
+        font-size: 1.8rem;
+    }
+    .countdown-box p {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+
+    /* 6. Announcements smaller */
+    .announcements-section {
+        padding: 50px 15px;
+    }
+    .announcements-section h2 {
+        font-size: 1.6rem;
+    }
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .news-img {
+        height: 180px;
+    }
+    .news-body {
+        padding: 18px;
+    }
+    .news-body h3 {
+        font-size: 1.2rem;
+    }
+
+    /* 7. Video & Photo Grid fix (THIS FIXES THE BIG MEDIA) */
+    .video-gallery {
+        padding: 40px 15px;
+    }
+    .video-gallery h2 {
+        font-size: 1.6rem;
+    }
+    .video-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+    .video-card video {
+        height: 190px;
+    }
+    .video-card p,
+    .photo-card p {
+        padding: 14px;
+        font-size: 0.85rem;
+    }
+    .photo-card img {
+        height: 190px;
+    }
+
+    /* 8. Page Headers smaller */
+    .page-header {
+        padding: 70px 15px 30px;
+    }
+    .page-header h1 {
+        font-size: 1.9rem;
+    }
+    .page-header p {
+        font-size: 0.95rem;
+    }
+
+    /* 9. Contact section smaller */
+    .footer-contact {
+        padding: 50px 15px 40px;
+    }
+    .footer-contact h2 {
+        font-size: 1.6rem;
+    }
+    .contact-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .contact-mini-card {
+        width: 90%;
+        padding: 22px 18px;
+    }
+    .gear-icon {
+        font-size: 1.6rem;
+    }
+
+    /* 10. Footer smaller */
+    footer {
+        padding: 25px 15px;
+        font-size: 0.85rem;
+    }
+}
