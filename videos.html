@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Collection | Al-Jama</title>
+    <title>Media Collection | Nur al-Islam</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+    <div class="islamic-pattern"></div>
+
     <nav class="navbar">
-        <div class="logo">Al-Jama<span>.org</span></div>
-        <div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <div class="logo">
+            <img src="logo.png" alt="Nur al-Islam Logo"> Nur al-Islam
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="vision.html">Our Vision</a></li>
-            <li><a href="videos.html" class="active">Video Collection</a></li>
+            <li><a href="videos.html" class="active">Media Collection</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="admin.html" class="btn-primary">Admin</a></li>
         </ul>
@@ -23,32 +29,29 @@
 
     <div class="page-header">
         <h1>Video Collection 🎥</h1>
-        <p>Watch the Jama's previous work, events, and community projects.</p>
+        <p>Watch Nur al-Islam's previous work, events, and community projects.</p>
     </div>
 
-    <!-- VIDEO GRID -->
+    <!-- VIDEO GRID (KEPT AS IS) -->
     <section class="video-gallery">
         <div class="video-grid">
 
-            <!-- 🎬 VIDEO 1: Replace the src with your actual video file -->
             <div class="video-card">
-               <video controls preload="metadata">
-    <source src="Nurel-Islamvedio1.mp4" type="video/mp4">
-</video>
-               
+                <video controls preload="metadata">
+                    <source src="Nurel-Islamvedio1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
                 <p>📌 Community Ramadan Iftar — 2024</p>
             </div>
 
-            <!-- 🎬 VIDEO 2 -->
             <div class="video-card">
                 <video controls preload="metadata">
-                    <source src="/Nurel-islamvedio2.mp4" type="video/mp4">
+                    <source src="Nurel-Islamvedio2.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <p>📌 School Support Program Highlights</p>
             </div>
 
-            <!-- 🎬 VIDEO 3 -->
             <div class="video-card">
                 <video controls preload="metadata">
                     <source src="Nurel-Islamvedio3.mp4" type="video/mp4">
@@ -57,7 +60,6 @@
                 <p>📌 Annual Jama Gathering & Community Day</p>
             </div>
 
-            <!-- 🎬 VIDEO 4 -->
             <div class="video-card">
                 <video controls preload="metadata">
                     <source src="Nurel-Islamvedio4.mp4" type="video/mp4">
@@ -66,28 +68,70 @@
                 <p>📌 Youth Education & Mentorship Program</p>
             </div>
 
-            <!-- 🎬 VIDEO 5 -->
-            <div class="video-card">
-                <video controls preload="metadata">
-                    <source src="Murel-Islamvedio5.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <p>📌 Charity Distribution Event</p>
+        </div>
+    </section>
+
+    <!-- 📸 NEW: PHOTO COLLECTION SECTION -->
+    <div class="page-header" style="padding-top: 40px;">
+        <h1>Photo Collection 📸</h1>
+        <p>Snapshots from our community journey and events.</p>
+    </div>
+
+    <section class="video-gallery">
+        <div class="photo-grid">
+
+            <!-- Photo 1 -->
+            <div class="photo-card">
+                <img src="Nural-Islam1.jpg" alt="Nur al-Islam Event 1">
+                <p>📌 Community Gathering</p>
             </div>
 
-            <!-- 🎬 VIDEO 6 -->
-            <div class="video-card">
-                <video controls preload="metadata">
-                    <source src="Nurel-Islam1" type="Photo/.jpg">
-                    Your browser does not support the video tag.
-                </video>
-                <p>📌 Jama Community Clean-Up Day</p>
+            <!-- Photo 2 -->
+            <div class="photo-card">
+                <img src="Nural-Islam2.jpg" alt="Nur al-Islam Event 2">
+                <p>📌 Youth Program</p>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-card">
+                <img src="Nural-Islam3.jpg" alt="Nur al-Islam Event 3">
+                <p>📌 Ramadan Activity</p>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-card">
+                <img src="Nurel-Islam4.jpg" alt="Nur al-Islam Event 4">
+                <p>📌 School Support</p>
+            </div>
+
+            <!-- Photo 5 (Add a 5th if you upload Nural-Islam5.jpg) -->
+            <div class="photo-card">
+                <img src="Nural-Islam5.jpg" alt="Nur al-Islam Event 5">
+                <p>📌 Community Service</p>
             </div>
 
         </div>
     </section>
 
-    <footer><p>© 2026 Nurel-Islam Community. All rights reserved.</p></footer>
+    <!-- 🌍 CONTACT SECTION -->
+    <section class="footer-contact">
+        <h2>Connect With Us</h2>
+        <p class="contact-sub">Stay updated with Nur al-Islam community news and events.</p>
+        <div class="contact-cards">
+            <a href="https://t.me/LIGHITOF_ISLAM150" target="_blank" class="contact-mini-card">
+                <div class="gear-icon">⚙️</div>
+                <h3>Telegram</h3>
+                <p>@LIGHITOF_ISLAM150</p>
+            </a>
+            <div class="contact-mini-card">
+                <div class="gear-icon">📍</div>
+                <h3>Our Location</h3>
+                <p>Alamgana, Oromia, Ethiopia<br><small>Everest Youth Academy School Area</small></p>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 Nur al-Islam (Light of Islam). All rights reserved.</p></footer>
     <script src="script.js"></script>
 </body>
 </html>
