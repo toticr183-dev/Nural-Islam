@@ -3,81 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tofik - Ethiopian Web Developer | Dynamic Sites & Google Sheets</title>
+    <title>Al-Jama | Community, Faith & Service</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo">Tofik<span>.dev</span></div>
+        <div class="logo">Al-Jama<span>.org</span></div>
         <div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
         <ul class="nav-links">
             <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="services.html">Services</a></li>
+            <li><a href="vision.html">Our Vision</a></li>
+            <li><a href="portfolio.html">Our Work</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="contact.html" class="btn-primary">Hire Me</a></li>
+            <li><a href="admin.html" class="btn-primary">Admin</a></li>
         </ul>
     </nav>
 
     <header class="hero">
-        <h1>I am Tofik.<br><span id="typing-text"></span><span class="cursor">|</span></h1>
-        <p>I engineer high-performance, mobile-first websites and dynamic systems for clinics, schools, and ambitious businesses in Ethiopia. 🇪🇹</p>
+        <h1>Welcome to <span>Al-Jama</span></h1>
+        <p>Unity, Faith, and Community Service. Together we are building a stronger future for our community through education, compassion, and shared purpose.</p>
         <div class="hero-buttons">
-            <a href="portfolio.html" class="btn-primary">Explore My Work</a>
-            <a href="admin.html" class="btn-outline">Admin Panel 🔒</a>
+            <a href="vision.html" class="btn-primary">Our Vision</a>
+            <a href="portfolio.html" class="btn-outline">See Our Work</a>
         </div>
     </header>
 
-    <section class="stats">
-        <div class="stat-item"><h2>11+</h2><p>Live Websites</p></div>
-        <div class="stat-item"><h2>100%</h2><p>Satisfaction</p></div>
-        <div class="stat-item"><h2>48h</h2><p>Delivery</p></div>
-    </section>
-        <!-- 🌙 RAMADAN COUNTDOWN SECTION -->
+    <!-- RAMADAN COUNTDOWN -->
     <section class="ramadan-section" id="ramadan-countdown">
         <h2>🌙 Counting Down to Ramadan 2027</h2>
         <p>February 8, 2027</p>
         <div class="countdown-grid">
-            <div class="countdown-box">
-                <span id="cd-days">00</span>
-                <p>Days</p>
-            </div>
-            <div class="countdown-box">
-                <span id="cd-hours">00</span>
-                <p>Hours</p>
-            </div>
-            <div class="countdown-box">
-                <span id="cd-mins">00</span>
-                <p>Minutes</p>
-            </div>
-            <div class="countdown-box">
-                <span id="cd-secs">00</span>
-                <p>Seconds</p>
-            </div>
+            <div class="countdown-box"><span id="cd-days">00</span><p>Days</p></div>
+            <div class="countdown-box"><span id="cd-hours">00</span><p>Hours</p></div>
+            <div class="countdown-box"><span id="cd-mins">00</span><p>Minutes</p></div>
+            <div class="countdown-box"><span id="cd-secs">00</span><p>Seconds</p></div>
         </div>
     </section>
 
-    <!-- 🔥 DYNAMIC ANNOUNCEMENTS SECTION -->
+    <!-- LIVE ANNOUNCEMENTS FROM GOOGLE SHEET -->
     <section class="announcements-section">
-        <h2>📢 Latest Updates</h2>
+        <h2>📢 Jama Announcements</h2>
         <div class="news-grid" id="news-grid">
-            <p style="text-align:center; color:#666;">Loading updates...</p>
+            <p style="text-align:center; color:#888;">Loading announcements...</p>
         </div>
     </section>
 
-    <!-- VIDEO SECTION -->
-    <section class="video-section">
-        <h2>The Power of Dynamic Data 🔥</h2>
-        <p style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 20px;">Watch how a Google Sheet updates this live website instantly.</p>
-        <div class="video-wrapper">
-            <video controls>
-                <source src="images/sheets-demo.mp4" type="video/mp4">
-            </video>
-        </div>
-    </section>
-
-    <footer><p>© 2026 Tofik. Building Ethiopia's Digital Future. 🇪🇹</p></footer>
+    <footer><p>© 2024 Al-Jama Community. All rights reserved.</p></footer>
     <script src="script.js"></script>
 </body>
 </html>
