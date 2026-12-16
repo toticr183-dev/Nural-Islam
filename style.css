@@ -278,3 +278,16 @@ footer {
     .countdown-box { min-width: 80px; padding: 20px 10px; }
     .countdown-box span { font-size: 2.4rem; }
 }
+/* =========================================
+   BISMILLAH ARABIC TEXT
+   ========================================= */
+.bismillah {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
