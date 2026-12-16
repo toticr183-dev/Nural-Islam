@@ -167,3 +167,54 @@ if (ayahBox) {
         <div class="source">— ${todayAyah.source}</div>
     `;
 }
+    // =========================================
+    // ADMIN: LOAD EXISTING ANNOUNCEMENTS + DELETE
+    // =========================================
+    const adminList = document.getElementById('admin-list');
+    if (adminList) {
+        function loadAdminList() {
+            fetch(API_URL)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.length) {
+                        adminList.innerHTML = '<p style="color:#888;">No announcements posted yet.</p>';
+                        return;
+                    }
+                    adminList.innerHTML = '';
+                    data.forEach(item => {
+                        const row = document.createElement('div');
+                        row.style.cssText = 'border:1px solid var(--border); border-radius:10px; padding:15px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;';
+                        row.innerHTML = `
+                            <div style="flex:1; min-width:200px;">
+                                <strong style="color:var(--gold);">${item.title}</strong>
+                                <p style="color:var(--text-light); font-size:14px; margin-top:4px;">${item.content.substring(0, 80)}...</p>
+                            </div>
+                            <button onclick="deleteAnnouncement(${item.rowIndex})" style="background:#dc2626; color:#fff; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:600;">🗑️ Delete</button>
+                        `;
+                        adminList.appendChild(row);
+                    });
+                })
+                .catch(err => {
+                    adminList.innerHTML = '<p style="color:#888;">Could not load list.</p>';
+                });
+        }
+
+        window.deleteAnnouncement = function(rowIndex) {
+            if (!confirm("Are you sure you want to delete this announcement?")) return;
+            fetch(API_URL + '?row=' + rowIndex)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'deleted') {
+                        loadAdminList(); // Refresh the list
+                    } else {
+                        alert('Delete failed.');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Error deleting.');
+                });
+        };
+
+        loadAdminList();
+    }
