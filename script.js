@@ -1,4 +1,26 @@
 // =========================================
+// 🔒 ADMIN PASSWORD PROTECTION
+// =========================================
+const ADMIN_PASSWORD = "jama2027"; // <-- CHANGE THIS TO A SECRET PASSWORD
+
+// Check password before showing admin page
+if (window.location.pathname.includes("admin.html")) {
+    const userPassword = prompt("🔒 Enter Admin Password:");
+    if (userPassword !== ADMIN_PASSWORD) {
+        document.body.innerHTML = `
+            <div style="display:flex; justify-content:center; align-items:center; height:100vh; text-align:center; color:#fff;">
+                <div>
+                    <h1 style="color:#d4af37;">⛔ Access Denied</h1>
+                    <p style="color:#aaa; margin-top:10px;">Incorrect password. Refresh to try again.</p>
+                </div>
+            </div>
+        `;
+        throw new Error("Unauthorized access");
+    }
+}
+
+
+// =========================================
 // ⚠️ KEEP YOUR GOOGLE WEB APP URL HERE ⚠️
 // =========================================
 const API_URL = 'https://script.google.com/macros/s/AKfycbyLD7TuVPgZ8mmNuexEstAgeVEAcJXgZuwJPUhbl4AEnBJpizLcRDGOcwUqB_E86iTO/exec';
